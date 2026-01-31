@@ -1,0 +1,708 @@
+/* CSS Variables */
+:root {
+    --color-orange: #FF8547;
+    --color-purple: #8B3DFF;
+    --color-yellow: #FFD93D;
+    --color-black: #000000;
+    --color-dark-gray: #2B2B2B;
+    --color-bg-gray: #E8E8E8;
+    --color-white: #FFFFFF;
+    --color-text-main: #1A1A1A;
+    --color-text-gray: #6B7280;
+    --color-border: #E5E7EB;
+    --color-hover-light: #F9FAFB;
+    --font-primary: 'Outfit', sans-serif;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: var(--font-primary);
+    background-color: var(--color-white);
+    height: 100vh;
+    overflow: hidden;
+}
+
+.container {
+    display: flex;
+    width: 100%;
+    height: 100%;
+}
+
+/* --- Left Section --- */
+.left-section {
+    width: 50%;
+    background-color: var(--color-bg-gray);
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    perspective: 1000px;
+}
+
+.character-group {
+    position: relative;
+    width: 500px;
+    height: 500px;
+    cursor: pointer;
+    transition: transform 0.3s ease-out;
+    transform-style: preserve-3d;
+    transform: scale(1.6);
+}
+
+/* Character Base & Face Wrapper */
+.character {
+    position: absolute;
+    will-change: transform;
+    transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    transform-origin: 50% 100%;
+    /* Grounded Pivot */
+}
+
+.face {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.1s linear;
+}
+
+/* Eyes/Mouth Base */
+.eyes {
+    display: flex;
+    gap: 12px;
+    z-index: 5;
+    transition: transform 0.2s;
+}
+
+.eye {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: transform 0.2s, opacity 0.2s;
+}
+
+/* Blinking State */
+.eye.blink {
+    transform: scaleY(0.1) !important;
+    transition: transform 0.1s ease-in;
+}
+
+.pupil {
+    position: absolute;
+    border-radius: 50%;
+    background-color: black;
+    transition: transform 0.1s ease-out;
+}
+
+.mouth {
+    transition: all 0.3s;
+    background-color: black;
+}
+
+
+/* --- Orange Character --- */
+.orange-character {
+    width: 240px;
+    height: 120px;
+    background-color: var(--color-orange);
+    border-radius: 120px 120px 0 0;
+    bottom: 50px;
+    left: 40px;
+    z-index: 4;
+}
+
+.orange-character .face {
+    padding-top: 35px;
+    justify-content: flex-start;
+}
+
+.orange-character .eyes {
+    gap: 40px;
+    margin-bottom: 8px;
+}
+
+.orange-character .eye.static {
+    width: 10px;
+    height: 10px;
+    background-color: black;
+    border-radius: 50%;
+}
+
+.orange-character .mouth {
+    width: 22px;
+    height: 11px;
+    background: transparent;
+    border-bottom: 3.5px solid black;
+    border-radius: 50%;
+}
+
+/* --- Purple Character --- */
+.purple-character {
+    width: 130px;
+    height: 380px;
+    background-color: var(--color-purple);
+    border-radius: 6px;
+    bottom: 50px;
+    left: 100px;
+    z-index: 1;
+    transform: rotate(0deg);
+}
+
+.purple-character .face {
+    padding-top: 60px;
+    justify-content: flex-start;
+}
+
+.purple-character .eyes {
+    gap: 24px;
+    margin-bottom: 25px;
+}
+
+.purple-character .eye {
+    width: 18px;
+    height: 18px;
+    background-color: white;
+    border-radius: 50%;
+    overflow: hidden;
+}
+
+.purple-character .pupil {
+    width: 7px;
+    height: 7px;
+}
+
+.purple-character .mouth.line-small {
+    width: 12px;
+    height: 3px;
+    border-radius: 2px;
+}
+
+/* --- Dark Character --- */
+.dark-character {
+    width: 100px;
+    height: 260px;
+    background-color: var(--color-dark-gray);
+    border-radius: 6px;
+    bottom: 50px;
+    left: 210px;
+    z-index: 2;
+    transform: rotate(0deg);
+}
+
+.dark-character .face {
+    padding-top: 50px;
+    justify-content: flex-start;
+}
+
+.dark-character .eyes {
+    gap: 14px;
+}
+
+.dark-character .eye {
+    width: 26px;
+    height: 26px;
+    background-color: white;
+    border-radius: 50%;
+    overflow: hidden;
+}
+
+.dark-character .pupil {
+    width: 10px;
+    height: 10px;
+}
+
+/* --- Yellow Character --- */
+.yellow-character {
+    width: 110px;
+    height: 160px;
+    background-color: var(--color-yellow);
+    border-radius: 55px 55px 0 0;
+    bottom: 50px;
+    left: 290px;
+    z-index: 3;
+    transform: rotate(0deg);
+}
+
+.yellow-character .face {
+    padding-top: 55px;
+    justify-content: flex-start;
+}
+
+.yellow-character .eyes {
+    gap: 40px;
+}
+
+.yellow-character .eye.static-dot {
+    width: 10px;
+    height: 10px;
+    background-color: black;
+    border-radius: 50%;
+}
+
+.yellow-character .mouth {
+    width: 35px;
+    height: 4px;
+    border-radius: 2px;
+    position: absolute;
+    top: 100px;
+}
+
+
+/* STATES */
+
+/* 1. Surprised */
+.left-section.surprised .eye {
+    transform: scale(1.4) !important;
+}
+
+.left-section.surprised .face {
+    transform: translateY(-5px);
+}
+
+.orange-character .mouth.worried-mouth {
+    width: 24px;
+    height: 12px;
+    background: transparent;
+    border-bottom: none;
+    border-top: 4px solid black;
+    border-radius: 50% 50% 0 0;
+    transform: translateY(5px);
+}
+
+.purple-character .mouth.shocked-o-mouth {
+    width: 14px;
+    height: 14px;
+    background: transparent;
+    border: 3px solid black;
+    border-radius: 50%;
+}
+
+.yellow-character .mouth.wavy-worried {
+    width: 20px;
+    height: 4px;
+    border-radius: 2px;
+    transform: rotate(10deg);
+    background: black;
+}
+
+/* 2. Embarrassed */
+.left-section.embarrassed .purple-character .mouth {
+    height: 6px;
+    width: 14px;
+    background: transparent;
+    border-radius: 50% 50% 0 0;
+    border-top: 2.5px solid black;
+    border-bottom: none;
+}
+
+.left-section.embarrassed .orange-character .eye.static {
+    background-color: transparent;
+    border-top: 2.5px solid black;
+    border-radius: 50% 50% 0 0;
+    height: 6px;
+    width: 10px;
+}
+
+.left-section.embarrassed .orange-character .mouth {
+    border-bottom: none;
+    border-top: 2.5px solid black;
+    border-radius: 50% 50% 0 0;
+    height: 8px;
+    transform: translateY(4px);
+}
+
+/* 3. Anticipating */
+.left-section.anticipating .character-group {
+    transform: scale(1.68) rotate(3deg);
+}
+
+.left-section.anticipating .eye {
+    transform: scale(1.15) !important;
+}
+
+/* 4. Focus (Email) - GROUNDED TILT */
+.left-section.focused-input .purple-character {
+    transform: rotate(6deg) !important;
+}
+
+.left-section.focused-input .dark-character {
+    transform: rotate(6deg) !important;
+}
+
+.left-section.focused-input .yellow-character {
+    transform: rotate(6deg) !important;
+}
+
+.left-section.focused-input .orange-character {
+    transform: rotate(3deg) !important;
+}
+
+.left-section.focused-input .face {
+    transform: translate(14px, 2px) !important;
+}
+
+.left-section.focused-input .purple-character .pupil,
+.left-section.focused-input .dark-character .pupil {
+    transform: translate(5px, 0) !important;
+}
+
+/* 5. Focus (Password) */
+.left-section.focused-password .face {
+    transform: translate(14px, 8px) !important;
+}
+
+.left-section.focused-password .pupil {
+    transform: translate(4px, 2px) !important;
+}
+
+
+/* 6. Login Failed (Shake No - EXACT REFERENCE MATCH) */
+.left-section.login-failed .character-group {
+    animation: shake-no 0.4s ease-in-out;
+}
+
+/* Purple leans LEFT sharply (like reference) while others look straight/disappointed */
+.left-section.login-failed .purple-character {
+    transform: rotate(-12deg) !important;
+}
+
+@keyframes shake-no {
+
+    0%,
+    100% {
+        transform: scale(1.6) rotate(0deg);
+    }
+
+    25% {
+        transform: scale(1.6) rotate(-3deg);
+    }
+
+    75% {
+        transform: scale(1.6) rotate(3deg);
+    }
+}
+
+/* Login Failed Expressions */
+.left-section.login-failed .pupil {
+    transform: translate(0, 0) !important;
+    width: 60%;
+    height: 60%;
+}
+
+.left-section.login-failed .purple-character .mouth {
+    width: 14px;
+    height: 6px;
+    background: transparent;
+    border-top: 2.5px solid black;
+    border-radius: 50% 50% 0 0;
+    /* Frown */
+}
+
+.left-section.login-failed .orange-character .eye.static {
+    height: 3px;
+    border-radius: 0;
+    transform: rotate(-10deg);
+    /* Angled flat eyes */
+}
+
+.left-section.login-failed .orange-character .mouth {
+    border-bottom: none;
+    border-top: 3px solid black;
+    border-radius: 50% 50% 0 0;
+    height: 6px;
+}
+
+.left-section.login-failed .yellow-character .mouth {
+    transform: rotate(10deg) translateY(2px);
+    /* Crooked mouth */
+}
+
+
+/* Form Styles - Unchanged */
+.right-section {
+    width: 50%;
+    background-color: var(--color-white);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 40px;
+    overflow-y: auto;
+}
+
+.login-wrapper {
+    width: 100%;
+    max-width: 400px;
+}
+
+.header-icon {
+    width: 32px;
+    height: 32px;
+    margin: 0 auto 16px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 20px;
+    color: var(--color-black);
+}
+
+.form-header h1 {
+    font-size: 32px;
+    font-weight: 700;
+    color: var(--color-text-main);
+    text-align: center;
+    margin-bottom: 8px;
+}
+
+.form-header .subtitle {
+    font-size: 16px;
+    color: var(--color-text-gray);
+    text-align: center;
+    margin-bottom: 32px;
+}
+
+.form-group {
+    margin-bottom: 24px;
+    position: relative;
+}
+
+.form-group label {
+    display: block;
+    font-size: 14px;
+    color: var(--color-text-gray);
+    margin-bottom: 8px;
+    font-weight: 500;
+    transition: color 0.2s;
+}
+
+.form-group input {
+    width: 100%;
+    height: 40px;
+    border: none;
+    border-bottom: 1px solid var(--color-border);
+    border-radius: 0;
+    padding: 0 0 4px 0;
+    font-size: 16px;
+    font-family: var(--font-primary);
+    outline: none;
+    transition: all 0.2s ease;
+    background: transparent;
+}
+
+.form-group input:focus {
+    border-bottom-color: var(--color-black);
+}
+
+.form-group.error input {
+    border-bottom-color: #ef4444;
+    animation: shake 0.4s ease-in-out;
+}
+
+.form-group.success input {
+    border-bottom-color: #22c55e;
+}
+
+.error-message {
+    font-size: 14px;
+    color: #ef4444;
+    margin-top: 4px;
+    display: none;
+}
+
+.form-group.error .error-message {
+    display: block;
+}
+
+@keyframes shake {
+
+    0%,
+    100% {
+        transform: translateX(0);
+    }
+
+    25% {
+        transform: translateX(-5px);
+    }
+
+    75% {
+        transform: translateX(5px);
+    }
+}
+
+.password-wrapper {
+    position: relative;
+}
+
+.toggle-password {
+    position: absolute;
+    right: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: var(--color-text-gray);
+    font-size: 18px;
+    padding: 0;
+}
+
+.toggle-password:hover {
+    color: var(--color-dark-gray);
+}
+
+.form-options {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 32px;
+}
+
+.checkbox-container {
+    display: flex;
+    align-items: center;
+    font-size: 14px;
+    color: var(--color-dark-gray);
+    cursor: pointer;
+    user-select: none;
+}
+
+.checkbox-container input {
+    display: none;
+}
+
+.checkmark {
+    width: 16px;
+    height: 16px;
+    border: 1px solid var(--color-border);
+    border-radius: 4px;
+    margin-right: 8px;
+    position: relative;
+    transition: all 0.2s;
+}
+
+.checkbox-container input:checked~.checkmark {
+    background-color: var(--color-black);
+    border-color: var(--color-black);
+}
+
+.checkmark::after {
+    content: '';
+    position: absolute;
+    left: 5px;
+    top: 2px;
+    width: 4px;
+    height: 8px;
+    border: solid white;
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg);
+    display: none;
+}
+
+.checkbox-container input:checked~.checkmark::after {
+    display: block;
+}
+
+.forgot-password {
+    font-size: 14px;
+    color: var(--color-text-gray);
+    text-decoration: none;
+    transition: color 0.2s;
+}
+
+.forgot-password:hover {
+    color: var(--color-purple);
+    text-decoration: underline;
+}
+
+.btn-primary {
+    width: 100%;
+    height: 52px;
+    background-color: var(--color-black);
+    color: white;
+    border: none;
+    border-radius: 26px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-bottom: 16px;
+    transition: all 0.2s;
+    font-family: var(--font-primary);
+}
+
+.btn-primary:hover {
+    background-color: #333;
+}
+
+.btn-primary:active {
+    transform: scale(0.98);
+}
+
+.btn-google {
+    width: 100%;
+    height: 52px;
+    background-color: #F3F4F6;
+    color: var(--color-black);
+    border: none;
+    border-radius: 26px;
+    font-size: 16px;
+    font-weight: 500;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 24px;
+    transition: all 0.2s;
+    font-family: var(--font-primary);
+}
+
+.btn-google img {
+    width: 20px;
+    height: 20px;
+}
+
+.btn-google:hover {
+    background-color: #E5E7EB;
+}
+
+.form-footer {
+    text-align: center;
+    font-size: 14px;
+    color: var(--color-text-gray);
+}
+
+.form-footer a {
+    color: var(--color-black);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.form-footer a:hover {
+    text-decoration: underline;
+}
+
+.fade-in {
+    animation: fadeSlideUp 0.5s ease-out backwards;
+}
+
+.watermark {
+    position: absolute;
+    bottom: 40px;
+    left: 40px;
+    font-size: 60px;
+    font-weight: 700;
+    color: rgba(255, 255, 255, 0.4);
+    user-select: none;
+    z-index: 0;
+}
